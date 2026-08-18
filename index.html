@@ -3,840 +3,447 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uma surpresa para você ❤️</title>
+<title>uma mensagem pra você</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #FFE4EC 0%, #FFF0F5 50%, #FFF5F8 100%);
+  :root{
+    --rosa: #ff6fa5;
+    --vermelho: #ff3860;
+    --rosa-claro: #ffc2d9;
+    --branco: #ffffff;
+    --fundo: #0b0114;
+  }
+  *{ box-sizing: border-box; }
+  html, body{
+    margin:0; padding:0; height:100%;
+    background: var(--fundo);
     overflow: hidden;
-    font-family: 'Cormorant Garamond', serif;
-    cursor: none;
+    font-family: 'Georgia', 'Times New Roman', serif;
   }
-
-  #cursor {
+  canvas{
     position: fixed;
-    width: 12px; height: 12px;
-    background: radial-gradient(circle, #ff9ab5, #ffb3cc);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.05s ease;
-    box-shadow: 0 0 8px rgba(255,154,181,0.6);
+    top:0; left:0;
+    width:100%; height:100%;
+    display:block;
   }
-
-  canvas#particles {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .screen {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-
-  .screen.hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(20px);
-  }
-
-  /* SCREEN 1 */
-  #screen1 .subtitle {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.1rem, 3vw, 1.6rem);
-    color: #c4607a;
-    letter-spacing: 0.08em;
-    margin-bottom: 2rem;
-    opacity: 0;
-    animation: fadeInDown 1.5s ease forwards 0.5s;
-    text-align: center;
-    padding: 0 1rem;
-  }
-
-  #phoenix-container {
-    cursor: pointer;
+  .stage{
     position: relative;
-    animation: floatPhoenix 4s ease-in-out infinite;
-    opacity: 0;
-    animation: floatPhoenix 4s ease-in-out infinite, fadeInUp 1.5s ease forwards 1s;
+    z-index: 2;
+    height: 100vh;
+    width: 100vw;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 24px;
   }
-
-  #phoenix-container:hover svg {
-    filter: drop-shadow(0 0 18px rgba(255,140,160,0.7));
+  .eyebrow{
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--rosa-claro);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin-bottom: 18px;
+    opacity: 0.85;
   }
-
-  #phoenix-container .click-hint {
-    text-align: center;
-    font-family: 'Cormorant Garamond', serif;
+  h1{
+    color: var(--branco);
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 400;
+    line-height: 1.45;
+    max-width: 620px;
+    margin: 0 0 8px 0;
+    text-shadow: 0 0 24px rgba(255,111,165,0.45);
+  }
+  .assinatura{
+    color: var(--rosa-claro);
+    font-size: 15px;
     font-style: italic;
-    font-size: 0.95rem;
-    color: #d4849a;
-    margin-top: 1rem;
-    letter-spacing: 0.05em;
-    opacity: 0;
-    animation: pulse 2s ease-in-out infinite 2s, fadeInUp 1s ease forwards 2s;
+    margin-bottom: 44px;
+    opacity: 0.8;
   }
-
-  /* SCREEN 2 */
-  #screen2 .question {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.5rem, 5vw, 2.8rem);
-    color: #b5465e;
-    text-align: center;
-    margin-bottom: 2.5rem;
-    line-height: 1.4;
-    text-shadow: 0 2px 12px rgba(255,180,200,0.4);
-    padding: 0 1rem;
+  .botoes{
+    position: relative;
+    display:flex;
+    gap: 22px;
+    align-items:center;
+    justify-content:center;
+    height: 90px;
+    width: min(90vw, 460px);
   }
-
-  .btn-group {
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .btn {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    padding: 0.85rem 2.2rem;
+  button{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 14px 34px;
+    border-radius: 999px;
     border: none;
-    border-radius: 50px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    letter-spacing: 0.05em;
+    transition: transform 0.15s ease;
   }
-
-  #btn-yes {
-    background: linear-gradient(135deg, #ff7aa2, #ff9aba);
+  #sim{
+    background: linear-gradient(135deg, var(--vermelho), var(--rosa));
     color: white;
-    box-shadow: 0 4px 20px rgba(255,122,162,0.4);
+    box-shadow: 0 0 30px rgba(255,56,96,0.55);
   }
-
-  #btn-yes:hover {
-    transform: scale(1.08);
-    box-shadow: 0 6px 28px rgba(255,122,162,0.55);
-  }
-
-  #btn-no {
-    background: rgba(255,255,255,0.7);
-    color: #c4607a;
-    border: 1.5px solid #f4a5bb;
-    backdrop-filter: blur(6px);
+  #sim:hover{ transform: scale(1.06); }
+  #nao{
+    background: transparent;
+    color: var(--rosa-claro);
+    border: 1px solid rgba(255,194,217,0.5);
     position: fixed;
-    transition: none;
+    z-index: 4;
+    transition: top 0.28s ease, left 0.28s ease;
+  }
+  .final{
+    display:none;
+  }
+  .final.ativo{
+    display:block;
+  }
+  .final h1{
+    animation: pulsa 2.2s ease-in-out infinite;
+  }
+  @keyframes pulsa{
+    0%,100%{ text-shadow: 0 0 24px rgba(255,111,165,0.45); }
+    50%{ text-shadow: 0 0 40px rgba(255,56,96,0.8); }
+  }
+  .contador{
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.35);
+    font-size: 12px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0.15em;
+    z-index: 3;
   }
 
-  /* SCREEN 3 */
-  #screen3 {
-    overflow-y: auto;
-    padding: 2rem 1rem;
-  }
-
-  #screen3 .inner {
-    max-width: 580px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .photo-frame {
-    width: min(300px, 80vw);
-    height: min(300px, 80vw);
-    background: white;
-    border-radius: 20px;
-    border: 2px dashed #f4a5bb;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 32px rgba(255,160,190,0.2);
+  .sistema{
     position: relative;
-    overflow: hidden;
-    cursor: pointer;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 36px;
   }
-
-  .photo-frame input[type="file"] {
+  .planeta{
     position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-  }
-
-  .photo-frame .frame-icon {
-    font-size: 3rem;
-    margin-bottom: 0.5rem;
-    color: #f4a5bb;
-  }
-
-  .photo-frame .frame-text {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: #d4849a;
-    font-size: 1rem;
-  }
-
-  .photo-frame img#uploaded-photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 18px;
-    display: none;
-  }
-
-  .romantic-text {
-    background: white;
-    border-radius: 20px;
-    padding: 2rem 2.2rem;
-    box-shadow: 0 8px 32px rgba(255,160,190,0.15);
-    border: 1px solid rgba(244,165,187,0.3);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1rem, 2.5vw, 1.15rem);
-    line-height: 1.9;
-    color: #8b4560;
-    font-style: italic;
-    text-align: center;
-    max-width: 540px;
-  }
-
-  .romantic-text p + p {
-    margin-top: 1.2em;
-  }
-
-  .romantic-text .signature {
-    margin-top: 1.5rem;
-    font-size: 1.3rem;
-    color: #c4607a;
-    font-style: normal;
-    font-family: 'Playfair Display', serif;
-  }
-
-  /* MUSIC BUTTON */
-  #music-btn {
-    position: fixed;
-    top: 1.2rem;
-    right: 1.2rem;
-    z-index: 100;
-    background: rgba(255,255,255,0.75);
-    border: 1px solid rgba(244,165,187,0.5);
+    top: 50%; left: 50%;
+    width: 150px; height: 150px;
     border-radius: 50%;
-    width: 44px; height: 44px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem;
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 2px 12px rgba(255,140,170,0.2);
-    transition: transform 0.2s;
+    transform: translate(-50%, -50%);
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 8%),
+      radial-gradient(circle at 60% 70%, #3fae54 0%, #3fae54 9%, transparent 10%),
+      radial-gradient(circle at 25% 60%, #4cb85c 0%, #4cb85c 12%, transparent 13%),
+      radial-gradient(circle at 75% 30%, #3a9e4d 0%, #3a9e4d 8%, transparent 9%),
+      radial-gradient(circle at 45% 85%, #2f8a44 0%, #2f8a44 7%, transparent 8%),
+      radial-gradient(circle at 85% 60%, #4cb85c 0%, #4cb85c 6%, transparent 7%),
+      linear-gradient(135deg, #1b6fd1 0%, #1e88e5 35%, #0d4f9e 70%, #082d5e 100%);
+    background-size: 220% 220%;
+    box-shadow:
+      inset -22px -18px 45px rgba(0,0,0,0.65),
+      inset 12px 10px 30px rgba(255,255,255,0.2),
+      0 0 55px rgba(30,136,229,0.5);
+    animation: girar-planeta 11s linear infinite;
   }
-  #music-btn:hover { transform: scale(1.1); }
-
-  /* HEARTS canvas */
-  canvas#hearts {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 5;
+  @keyframes girar-planeta{
+    from{ background-position: 0% 50%; }
+    to{ background-position: 200% 50%; }
   }
-
-  /* ANIMATIONS */
-  @keyframes floatPhoenix {
-    0%, 100% { transform: translateY(0px) rotate(-1deg); }
-    50% { transform: translateY(-18px) rotate(1deg); }
+  .orbita{
+    position: absolute;
+    top:50%; left:50%;
+    width: 1px; height: 1px;
+    animation: orbitar linear infinite;
   }
-
-  @keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
+  .orbita span{
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: #ff3860;
+    box-shadow: 0 0 8px 2px rgba(255,56,96,0.85), 0 0 2px #fff;
   }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes orbitar{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
   }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
+  .mensagem-final{
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--branco);
+    font-size: clamp(16px, 2.6vw, 19px);
+    line-height: 1.85;
+    text-align: left;
+    padding: 0 8px;
   }
-
-  @keyframes wingFlap {
-    0% { d: path("M 90 140 Q 40 80 20 100 Q 50 130 90 140"); }
-    50% { d: path("M 90 140 Q 30 60 10 90 Q 45 125 90 140"); }
-    100% { d: path("M 90 140 Q 40 80 20 100 Q 50 130 90 140"); }
+  .mensagem-final .destaque{
+    color: var(--rosa-claro);
+    font-style: italic;
   }
-
-  #phoenix-svg {
-    filter: drop-shadow(0 4px 14px rgba(255,140,160,0.4));
-    transition: filter 0.3s;
-  }
-
-  .heart-float {
-    position: fixed;
-    pointer-events: none;
-    animation: riseHeart 2s ease forwards;
-    font-size: 1.4rem;
-    z-index: 50;
-  }
-
-  @keyframes riseHeart {
-    0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(-160px) scale(0.5); }
-  }
-
-  @keyframes bigHeartsRain {
-    0% { opacity: 1; transform: translateY(100vh) scale(0.5); }
-    80% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(-20vh) scale(1.2); }
-  }
-
-  @media (max-width: 480px) {
-    .btn-group { flex-direction: column; align-items: center; }
-    .btn { width: 200px; text-align: center; }
-    .romantic-text { padding: 1.5rem 1.2rem; }
+  .assinatura-final{
+    margin-top: 26px;
+    text-align: right;
+    color: var(--rosa-claro);
+    font-style: italic;
+    font-size: 15px;
+    opacity: 0.85;
   }
 </style>
 </head>
 <body>
 
-<div id="cursor"></div>
-<canvas id="particles"></canvas>
-<canvas id="hearts"></canvas>
+<canvas id="galaxia"></canvas>
 
-<button id="music-btn" title="Música">🎵</button>
+<div class="stage">
+  <div id="pergunta">
+    <div class="eyebrow">uma pergunta pequena, sem pressa</div>
+    <h1>Não sei bem como isso vai virar história ainda,<br>
+    mas quero muito continuar descobrindo isso ao seu lado.<br>
+    Topa continuar essa conversa comigo?</h1>
+    <div class="assinatura">— sem rótulo, só vontade de te conhecer melhor</div>
 
-<!-- SCREEN 1 -->
-<div class="screen" id="screen1">
-  <p class="subtitle">Uma pequena surpresa para você ❤️</p>
-  <div id="phoenix-container" onclick="goToScreen2()">
-    <svg id="phoenix-svg" width="300" height="320" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <!-- Soft pink aura -->
-        <radialGradient id="aura" cx="50%" cy="60%" r="50%">
-          <stop offset="0%" stop-color="#ffb3cc" stop-opacity="0.6"/>
-          <stop offset="100%" stop-color="#ffe8f0" stop-opacity="0"/>
-        </radialGradient>
-        <!-- Body: warm rosy coral -->
-        <radialGradient id="bodyG" cx="40%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#ffb3c6"/>
-          <stop offset="55%" stop-color="#ff7aa0"/>
-          <stop offset="100%" stop-color="#e8466a"/>
-        </radialGradient>
-        <!-- Tummy: soft cream -->
-        <radialGradient id="tummyG" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stop-color="#fff0f5"/>
-          <stop offset="100%" stop-color="#ffd6e4" stop-opacity="0"/>
-        </radialGradient>
-        <!-- Wing: gradient rose to blush -->
-        <linearGradient id="wingLG" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#ff6e96"/>
-          <stop offset="45%" stop-color="#ffaac5"/>
-          <stop offset="100%" stop-color="#ffe0ec"/>
-        </linearGradient>
-        <linearGradient id="wingRG" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#ff6e96"/>
-          <stop offset="45%" stop-color="#ffaac5"/>
-          <stop offset="100%" stop-color="#ffe0ec"/>
-        </linearGradient>
-        <!-- Wing inner layer -->
-        <linearGradient id="wingLI" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#e8466a"/>
-          <stop offset="100%" stop-color="#ff8fab"/>
-        </linearGradient>
-        <linearGradient id="wingRI" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#e8466a"/>
-          <stop offset="100%" stop-color="#ff8fab"/>
-        </linearGradient>
-        <!-- Tail: rosy fading to blush -->
-        <linearGradient id="tailG" x1="0%" y1="0%" x2="20%" y2="100%">
-          <stop offset="0%" stop-color="#ff7aa0"/>
-          <stop offset="60%" stop-color="#ffb3c6"/>
-          <stop offset="100%" stop-color="#ffe8f0"/>
-        </linearGradient>
-        <!-- Head gradient -->
-        <radialGradient id="headG" cx="38%" cy="35%" r="62%">
-          <stop offset="0%" stop-color="#ffbdd0"/>
-          <stop offset="55%" stop-color="#ff8fab"/>
-          <stop offset="100%" stop-color="#e8466a"/>
-        </radialGradient>
-        <!-- Eye: big, shiny, dark with sparkle -->
-        <radialGradient id="eyeG" cx="35%" cy="30%" r="65%">
-          <stop offset="0%" stop-color="#6b2060"/>
-          <stop offset="100%" stop-color="#1a0520"/>
-        </radialGradient>
-        <!-- Cheek blush -->
-        <radialGradient id="blushG" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#ffb3c6" stop-opacity="0.7"/>
-          <stop offset="100%" stop-color="#ffb3c6" stop-opacity="0"/>
-        </radialGradient>
-        <!-- Glow filter -->
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="6" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <filter id="softglow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="3" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-
-      <!-- Outer dreamy aura -->
-      <ellipse cx="150" cy="190" rx="128" ry="110" fill="url(#aura)"/>
-
-      <!-- ══ CUTE FLUFFY TAIL FEATHERS ══ -->
-      <!-- Wide, rounded, fan-like tail — very cute -->
-      <g opacity="0.9">
-        <!-- Far left tail — rounded tip -->
-        <path d="M 138 228 Q 100 248 80 290 Q 90 282 100 268 Q 95 284 108 286 Q 112 268 120 254 Q 122 270 130 268 Q 128 252 132 238 Z" fill="url(#tailG)" opacity="0.65"/>
-        <!-- Left tail -->
-        <path d="M 143 230 Q 118 255 108 295 Q 116 284 122 268 Q 118 284 130 286 Q 132 268 138 254 Q 140 270 148 266 Q 144 250 143 234 Z" fill="url(#tailG)" opacity="0.8"/>
-        <!-- Center-left tail -->
-        <path d="M 148 232 Q 134 262 130 300 Q 137 288 142 272 Q 140 290 150 292 Q 152 272 155 256 Q 156 274 164 272 Q 158 255 155 238 Z" fill="url(#tailG)" opacity="0.9"/>
-        <!-- Center tail (longest, main) -->
-        <path d="M 152 232 Q 148 268 150 308 Q 154 294 156 278 Q 157 296 163 296 Q 164 276 164 258 Q 167 276 173 272 Q 167 256 164 240 Q 160 258 158 272 Q 155 252 153 236 Z" fill="url(#tailG)"/>
-        <!-- Center-right tail -->
-        <path d="M 158 232 Q 166 262 170 300 Q 163 288 158 272 Q 162 290 152 292 Q 150 272 148 256 Q 146 274 140 272 Q 146 255 149 238 Z" fill="url(#tailG)" opacity="0.9"/>
-        <!-- Right tail -->
-        <path d="M 163 230 Q 186 255 196 295 Q 188 284 182 268 Q 186 284 175 286 Q 172 268 166 254 Q 164 270 156 266 Q 160 250 161 234 Z" fill="url(#tailG)" opacity="0.8"/>
-        <!-- Far right tail -->
-        <path d="M 168 228 Q 202 248 222 290 Q 212 282 202 268 Q 208 284 196 286 Q 190 268 182 254 Q 180 270 172 268 Q 174 252 170 238 Z" fill="url(#tailG)" opacity="0.65"/>
-      </g>
-      <!-- Tail center spine lines (soft) -->
-      <g stroke="#e8466a" stroke-width="0.7" fill="none" opacity="0.35">
-        <path d="M 136 234 Q 94 268 82 290"/>
-        <path d="M 143 233 Q 115 268 110 293"/>
-        <path d="M 149 233 Q 136 270 132 298"/>
-        <path d="M 153 233 Q 151 272 151 306"/>
-        <path d="M 157 233 Q 165 270 168 298"/>
-        <path d="M 163 233 Q 185 268 192 293"/>
-        <path d="M 170 234 Q 206 268 218 290"/>
-      </g>
-
-      <!-- ══ LEFT WING — big, round, chibi ══ -->
-      <g class="left-wing">
-        <!-- Big outer wing shape — rounder like a chibi bird -->
-        <path d="M 122 175 Q 75 145 32 168 Q 42 180 65 178 Q 38 188 44 202 Q 70 192 92 185 Q 68 200 76 216 Q 100 202 118 192 Q 100 210 110 224 Q 128 208 135 195" fill="url(#wingLG)" opacity="0.9"/>
-        <!-- Wing top curve (upper coverts row) — rounder -->
-        <path d="M 126 170 Q 90 152 58 160 Q 72 168 92 168 Q 70 175 76 186 Q 100 178 120 172" fill="url(#wingLI)" opacity="0.75"/>
-        <!-- Cute feather bumps along wing edge -->
-        <path d="M 68 178 Q 55 172 42 176 Q 50 184 62 182 Z" fill="#ffaac5" opacity="0.7"/>
-        <path d="M 85 182 Q 72 175 60 179 Q 68 188 80 185 Z" fill="#ffaac5" opacity="0.7"/>
-        <path d="M 100 186 Q 88 180 76 184 Q 84 192 96 189 Z" fill="#ffaac5" opacity="0.7"/>
-        <path d="M 50 196 Q 40 192 32 196 Q 40 202 50 200 Z" fill="#ff8fab" opacity="0.6"/>
-        <path d="M 68 202 Q 56 197 46 200 Q 54 207 66 205 Z" fill="#ff8fab" opacity="0.6"/>
-        <path d="M 85 206 Q 74 200 64 204 Q 72 210 83 208 Z" fill="#ff8fab" opacity="0.6"/>
-        <!-- Soft feather lines -->
-        <g stroke="#e8466a" stroke-width="0.6" fill="none" opacity="0.4">
-          <path d="M 118 190 Q 85 182 50 192"/>
-          <path d="M 120 182 Q 90 173 58 180"/>
-        </g>
-      </g>
-
-      <!-- ══ RIGHT WING — mirror ══ -->
-      <g class="right-wing">
-        <path d="M 178 175 Q 225 145 268 168 Q 258 180 235 178 Q 262 188 256 202 Q 230 192 208 185 Q 232 200 224 216 Q 200 202 182 192 Q 200 210 190 224 Q 172 208 165 195" fill="url(#wingRG)" opacity="0.9"/>
-        <path d="M 174 170 Q 210 152 242 160 Q 228 168 208 168 Q 230 175 224 186 Q 200 178 180 172" fill="url(#wingRI)" opacity="0.75"/>
-        <!-- Cute feather bumps right -->
-        <path d="M 232 178 Q 245 172 258 176 Q 250 184 238 182 Z" fill="#ffaac5" opacity="0.7"/>
-        <path d="M 215 182 Q 228 175 240 179 Q 232 188 220 185 Z" fill="#ffaac5" opacity="0.7"/>
-        <path d="M 200 186 Q 212 180 224 184 Q 216 192 204 189 Z" fill="#ffaac5" opacity="0.7"/>
-        <path d="M 250 196 Q 260 192 268 196 Q 260 202 250 200 Z" fill="#ff8fab" opacity="0.6"/>
-        <path d="M 232 202 Q 244 197 254 200 Q 246 207 234 205 Z" fill="#ff8fab" opacity="0.6"/>
-        <path d="M 215 206 Q 226 200 236 204 Q 228 210 217 208 Z" fill="#ff8fab" opacity="0.6"/>
-        <g stroke="#e8466a" stroke-width="0.6" fill="none" opacity="0.4">
-          <path d="M 182 190 Q 215 182 250 192"/>
-          <path d="M 180 182 Q 210 173 242 180"/>
-        </g>
-      </g>
-
-      <!-- ══ BODY — round and chubby ══ -->
-      <!-- Big round chubby body -->
-      <ellipse cx="150" cy="210" rx="36" ry="38" fill="url(#bodyG)"/>
-      <!-- Soft tummy highlight -->
-      <ellipse cx="150" cy="215" rx="22" ry="24" fill="url(#tummyG)"/>
-      <!-- Cute belly feather dots -->
-      <g fill="#ffe8f0" opacity="0.55">
-        <circle cx="143" cy="205" r="4.5"/>
-        <circle cx="157" cy="205" r="4.5"/>
-        <circle cx="150" cy="215" r="5"/>
-        <circle cx="142" cy="224" r="4"/>
-        <circle cx="158" cy="224" r="4"/>
-      </g>
-
-      <!-- ══ NECK — short and round ══ -->
-      <ellipse cx="150" cy="178" rx="16" ry="14" fill="url(#bodyG)"/>
-
-      <!-- ══ HEAD — very big, round, chibi ══ -->
-      <!-- Head is almost as wide as body — classic chibi proportion -->
-      <circle cx="150" cy="142" r="46" fill="url(#headG)"/>
-      <!-- Lighter forehead highlight -->
-      <ellipse cx="143" cy="128" rx="24" ry="18" fill="#ffccd9" opacity="0.4"/>
-
-      <!-- ══ CUTE CREST FEATHERS ══ -->
-      <!-- Small, round-tipped fluffy crest — kawaii style -->
-      <g filter="url(#softglow)">
-        <!-- Side left small tuft -->
-        <path d="M 122 108 Q 106 90 110 72 Q 118 88 118 100 Q 112 80 120 65 Q 124 84 122 96 Z" fill="#ff6e96" opacity="0.75"/>
-        <!-- Left plume -->
-        <path d="M 130 104 Q 118 82 122 58 Q 128 78 128 92 Q 124 70 133 55 Q 136 76 133 90 Z" fill="#ff8fab" opacity="0.85"/>
-        <!-- Center-left -->
-        <path d="M 140 101 Q 132 76 138 50 Q 142 74 141 88 Q 138 65 147 50 Q 148 72 145 88 Z" fill="#ffaac5" opacity="0.9"/>
-        <!-- Center plume (tallest) -->
-        <path d="M 150 100 Q 145 70 149 42 Q 152 68 151 84 Q 152 60 158 44 Q 158 68 154 86 Z" fill="#ffd6e4"/>
-        <!-- Center-right -->
-        <path d="M 160 101 Q 168 76 162 50 Q 158 74 159 88 Q 162 65 153 50 Q 152 72 155 88 Z" fill="#ffaac5" opacity="0.9"/>
-        <!-- Right plume -->
-        <path d="M 170 104 Q 182 82 178 58 Q 172 78 172 92 Q 176 70 167 55 Q 164 76 167 90 Z" fill="#ff8fab" opacity="0.85"/>
-        <!-- Side right small tuft -->
-        <path d="M 178 108 Q 194 90 190 72 Q 182 88 182 100 Q 188 80 180 65 Q 176 84 178 96 Z" fill="#ff6e96" opacity="0.75"/>
-      </g>
-
-      <!-- ══ FACE ══ -->
-      <!-- Left eye — big round kawaii eye -->
-      <circle cx="133" cy="145" r="13" fill="white"/>
-      <circle cx="133" cy="146" r="10.5" fill="url(#eyeG)"/>
-      <circle cx="133" cy="146" r="6" fill="#2a0030"/>
-      <!-- Eye sparkles — multiple for that cute shine -->
-      <circle cx="128" cy="141" r="3.5" fill="white" opacity="0.95"/>
-      <circle cx="137" cy="151" r="1.8" fill="white" opacity="0.7"/>
-      <!-- Eye lash accent line -->
-      <path d="M 122 138 Q 126 132 133 132 Q 140 132 144 138" fill="none" stroke="#e8466a" stroke-width="1.8" stroke-linecap="round"/>
-
-      <!-- Right eye — big round kawaii eye -->
-      <circle cx="167" cy="145" r="13" fill="white"/>
-      <circle cx="167" cy="146" r="10.5" fill="url(#eyeG)"/>
-      <circle cx="167" cy="146" r="6" fill="#2a0030"/>
-      <circle cx="162" cy="141" r="3.5" fill="white" opacity="0.95"/>
-      <circle cx="171" cy="151" r="1.8" fill="white" opacity="0.7"/>
-      <path d="M 156 138 Q 160 132 167 132 Q 174 132 178 138" fill="none" stroke="#e8466a" stroke-width="1.8" stroke-linecap="round"/>
-
-      <!-- Cute blush circles on cheeks -->
-      <ellipse cx="118" cy="158" rx="12" ry="8" fill="url(#blushG)"/>
-      <ellipse cx="182" cy="158" rx="12" ry="8" fill="url(#blushG)"/>
-
-      <!-- Tiny cute beak — small nub in the center -->
-      <path d="M 145 163 Q 150 170 155 163 Q 152 167 150 168 Q 148 167 145 163 Z" fill="#f4a040"/>
-      <!-- Beak highlight -->
-      <path d="M 147 164 Q 150 162 153 164" fill="none" stroke="#f8c060" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
-
-      <!-- Small cute nostrils -->
-      <circle cx="147.5" cy="163" r="1" fill="#d47a10" opacity="0.5"/>
-      <circle cx="152.5" cy="163" r="1" fill="#d47a10" opacity="0.5"/>
-
-      <!-- Happy smile line (tiny cute smile) -->
-      <path d="M 145 170 Q 150 175 155 170" fill="none" stroke="#e8466a" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
-
-      <!-- ══ TINY CUTE FEET ══ -->
-      <!-- Little round legs, not scary talons -->
-      <ellipse cx="138" cy="246" rx="7" ry="5" fill="#e8466a" opacity="0.8"/>
-      <path d="M 133 247 Q 128 255 126 260" stroke="#e8466a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M 138 248 Q 136 257 135 263" stroke="#e8466a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M 143 247 Q 146 255 147 260" stroke="#e8466a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <!-- Tiny toes left -->
-      <circle cx="125" cy="261" r="3" fill="#ff8fab"/>
-      <circle cx="134" cy="265" r="3" fill="#ff8fab"/>
-      <circle cx="148" cy="262" r="3" fill="#ff8fab"/>
-
-      <ellipse cx="162" cy="246" rx="7" ry="5" fill="#e8466a" opacity="0.8"/>
-      <path d="M 157 247 Q 152 255 150 260" stroke="#e8466a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M 162 248 Q 160 257 159 263" stroke="#e8466a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M 167 247 Q 170 255 171 260" stroke="#e8466a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <!-- Tiny toes right -->
-      <circle cx="149" cy="261" r="3" fill="#ff8fab"/>
-      <circle cx="158" cy="265" r="3" fill="#ff8fab"/>
-      <circle cx="172" cy="262" r="3" fill="#ff8fab"/>
-
-      <!-- ══ SPARKLES & HEARTS around body ══ -->
-      <g filter="url(#glow)" opacity="0.85">
-        <circle cx="55" cy="140" r="3" fill="#ffb3c6"/>
-        <circle cx="245" cy="140" r="3" fill="#ffb3c6"/>
-        <circle cx="38" cy="185" r="2.2" fill="#ff8fab"/>
-        <circle cx="262" cy="185" r="2.2" fill="#ff8fab"/>
-        <circle cx="70" cy="100" r="2" fill="#ffd6e4"/>
-        <circle cx="230" cy="100" r="2" fill="#ffd6e4"/>
-      </g>
-      <!-- Star sparkle crosses -->
-      <g stroke="#ffb3c6" stroke-width="1" fill="none" opacity="0.8">
-        <line x1="55" y1="134" x2="55" y2="146"/><line x1="49" y1="140" x2="61" y2="140"/>
-        <line x1="245" y1="134" x2="245" y2="146"/><line x1="239" y1="140" x2="251" y2="140"/>
-        <line x1="38" y1="180" x2="38" y2="190"/><line x1="33" y1="185" x2="43" y2="185"/>
-        <line x1="262" y1="180" x2="262" y2="190"/><line x1="257" y1="185" x2="267" y2="185"/>
-      </g>
-      <!-- Mini floating hearts -->
-      <g fill="#ffb3c6" opacity="0.7" font-size="12">
-        <text x="28" y="115">♡</text>
-        <text x="258" y="115">♡</text>
-        <text x="60" y="62">♡</text>
-        <text x="228" y="62">♡</text>
-      </g>
-      <!-- Tiny star dots -->
-      <g fill="#ffd6e4" opacity="0.65">
-        <circle cx="24" cy="160" r="1.5"/>
-        <circle cx="276" cy="160" r="1.5"/>
-        <circle cx="46" cy="220" r="1.2"/>
-        <circle cx="254" cy="220" r="1.2"/>
-        <circle cx="88" cy="50" r="1.5"/>
-        <circle cx="212" cy="50" r="1.5"/>
-      </g>
-    </svg>
-    <p class="click-hint">✨ Clique na fênix ✨</p>
-  </div>
-</div>
-
-<!-- SCREEN 2 -->
-<div class="screen hidden" id="screen2">
-  <p class="question">Sofia, você gosta de mim? ❤️</p>
-  <div class="btn-group">
-    <button class="btn" id="btn-yes" onclick="handleYes()">Sim 💖</button>
-    <button class="btn" id="btn-no">Não 😅</button>
-  </div>
-</div>
-
-<!-- SCREEN 3 -->
-<div class="screen hidden" id="screen3">
-  <div class="inner">
-    <div class="photo-frame" id="photo-frame">
-      <input type="file" accept="image/*" onchange="loadPhoto(event)">
-      <div class="frame-icon">📷</div>
-      <p class="frame-text">Adicionar foto aqui</p>
-      <img id="uploaded-photo" alt="Foto do casal">
-    </div>
-
-    <div class="romantic-text">
-      <p>Dizem que a fênix renasce das cinzas, mas eu acho que algumas coisas já nascem especiais e carregam uma luz própria por onde passam.</p>
-      <p>Você me lembra um pouco isso: alguém que consegue chamar atenção sem esforço e deixar os momentos mais bonitos só por estar presente.</p>
-      <p>Por isso queria tirar uma foto com você. Não só para registrar uma imagem, mas para guardar uma lembrança de um momento que vale a pena ser lembrado.</p>
-      <p>Afinal, algumas pessoas passam pela nossa vida, e outras deixam a marca delas.</p>
-      <p>E eu gostaria de ter uma foto ao lado da minha fênix favorita para lembrar desse sorriso sempre que eu olhar para ela. ❤️</p>
-      <p class="signature">— Com carinho 🌹</p>
+    <div class="botoes">
+      <button id="sim">sim, topo</button>
+      <button id="nao">não</button>
     </div>
   </div>
+
+  <div id="final" class="final">
+    <div class="eyebrow">então tá combinado</div>
+
+    <div class="sistema" id="sistema"></div>
+
+    <p class="mensagem-final">
+      Andressa, eu tô gostando muito de você. Não sou muito bom me expressando,
+      mas com programação aqui está um pouco do que eu sei fazer e do carinho que eu sinto por você.
+      Essas <span class="destaque">estrelas vermelhas</span> aí em cima são a sua cor favorita —
+      pra mostrar que até na sua cor eu quero estar, e no futuro, quero estar com você de verdade.
+    </p>
+    <div class="assinatura-final">prazer, cafajeste.</div>
+  </div>
 </div>
 
-<audio id="music" loop>
-  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3" type="audio/mpeg">
-</audio>
+<div class="contador" id="contador"></div>
 
 <script>
-const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top = e.clientY + 'px';
-  spawnMouseHeart(e.clientX, e.clientY);
-});
+// ---------- Galáxia animada: corações, estrelas e pontinhos ----------
+const canvas = document.getElementById('galaxia');
+const ctx = canvas.getContext('2d');
+let W, H, cx, cy;
 
-// Particles
-const pCanvas = document.getElementById('particles');
-const pCtx = pCanvas.getContext('2d');
-let particles = [];
-
-function resizeCanvas() {
-  pCanvas.width = window.innerWidth;
-  pCanvas.height = window.innerHeight;
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  cx = W/2; cy = H/2;
 }
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
+window.addEventListener('resize', resize);
+resize();
 
-for (let i = 0; i < 70; i++) {
-  particles.push({
-    x: Math.random() * window.innerWidth,
-    y: Math.random() * window.innerHeight,
-    r: Math.random() * 2.5 + 0.5,
-    dx: (Math.random() - 0.5) * 0.4,
-    dy: -Math.random() * 0.5 - 0.2,
-    alpha: Math.random() * 0.7 + 0.3,
-    flicker: Math.random() * Math.PI * 2
-  });
+const CORES = ['#ff3860', '#ff6fa5', '#ffc2d9', '#ffffff', '#ffffff', '#ffffff'];
+
+function heartPath(size){
+  const p = new Path2D();
+  p.moveTo(0, size*0.3);
+  p.bezierCurveTo(0, 0, -size*0.55, 0, -size*0.55, size*0.3);
+  p.bezierCurveTo(-size*0.55, size*0.6, 0, size*0.85, 0, size*1.1);
+  p.bezierCurveTo(0, size*0.85, size*0.55, size*0.6, size*0.55, size*0.3);
+  p.bezierCurveTo(size*0.55, 0, 0, 0, 0, size*0.3);
+  return p;
 }
 
-function animParticles() {
-  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
-  particles.forEach(p => {
-    p.flicker += 0.04;
-    p.alpha = 0.4 + Math.sin(p.flicker) * 0.4;
-    p.x += p.dx;
-    p.y += p.dy;
-    if (p.y < -5) { p.y = pCanvas.height + 5; p.x = Math.random() * pCanvas.width; }
-    if (p.x < -5) p.x = pCanvas.width + 5;
-    if (p.x > pCanvas.width + 5) p.x = -5;
-    pCtx.beginPath();
-    pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    pCtx.fillStyle = `rgba(255, 180, 205, ${p.alpha})`;
-    pCtx.fill();
-    // sparkle cross
-    if (p.r > 1.5) {
-      pCtx.strokeStyle = `rgba(255, 200, 220, ${p.alpha * 0.6})`;
-      pCtx.lineWidth = 0.5;
-      pCtx.beginPath();
-      pCtx.moveTo(p.x - p.r * 2, p.y);
-      pCtx.lineTo(p.x + p.r * 2, p.y);
-      pCtx.moveTo(p.x, p.y - p.r * 2);
-      pCtx.lineTo(p.x, p.y + p.r * 2);
-      pCtx.stroke();
+class Particula{
+  constructor(){ this.reset(true); }
+  reset(inicial){
+    this.angle = Math.random() * Math.PI * 2;
+    this.radius = inicial ? Math.random() * Math.max(W,H) * 0.6
+                           : Math.random() * 20 + 5;
+    this.speed = 0.0006 + Math.random() * 0.0012;
+    this.drift = (Math.random() - 0.5) * 0.0004;
+    this.z = Math.random();
+    this.size = 1 + Math.random() * (this.z * 3);
+    const r = Math.random();
+    if (r < 0.12) this.tipo = 'coracao';
+    else if (r < 0.35) this.tipo = 'estrela';
+    else this.tipo = 'ponto';
+    this.cor = this.tipo === 'ponto' ? '#ffffff' : CORES[Math.floor(Math.random()*3)];
+    this.opac = 0.35 + Math.random()*0.65;
+    this.spin = Math.random() * Math.PI * 2;
+    this.spinSpeed = (Math.random()-0.5) * 0.01;
+  }
+  update(){
+    this.angle += this.speed;
+    this.radius += this.drift * 60;
+    this.spin += this.spinSpeed;
+    if (this.radius > Math.max(W,H) * 0.75 || this.radius < 0){
+      this.reset(false);
     }
-  });
-  requestAnimationFrame(animParticles);
-}
-animParticles();
+  }
+  draw(){
+    const x = cx + Math.cos(this.angle) * this.radius;
+    const y = cy + Math.sin(this.angle) * this.radius * 0.6;
+    ctx.save();
+    ctx.globalAlpha = this.opac;
+    ctx.translate(x, y);
+    ctx.rotate(this.spin);
 
-// Wing animation
-const leftWing = document.querySelector('.left-wing');
-const rightWing = document.querySelector('.right-wing');
-let wingAngle = 0;
-function animateWings() {
-  wingAngle += 0.032;
-  const flap = Math.sin(wingAngle) * 10;
-  const lift = Math.abs(Math.sin(wingAngle)) * 4;
-  if (leftWing) leftWing.setAttribute('transform', `translate(${flap * 0.6}, ${-lift}) skewY(${flap * 0.3})`);
-  if (rightWing) rightWing.setAttribute('transform', `translate(${-flap * 0.6}, ${-lift}) skewY(${-flap * 0.3})`);
-  requestAnimationFrame(animateWings);
-}
-animateWings();
-
-// Screen transitions
-function goToScreen2() {
-  document.getElementById('screen1').classList.add('hidden');
-  setTimeout(() => {
-    document.getElementById('screen2').classList.remove('hidden');
-    document.getElementById('screen2').style.opacity = '0';
-    document.getElementById('screen2').style.transform = 'translateY(20px)';
-    setTimeout(() => {
-      document.getElementById('screen2').style.opacity = '1';
-      document.getElementById('screen2').style.transform = 'translateY(0)';
-    }, 50);
-  }, 800);
-}
-
-// NO button dodge
-const btnNo = document.getElementById('btn-no');
-let noVisible = true;
-btnNo.style.left = '50%';
-btnNo.style.top = '65%';
-btnNo.style.transform = 'translate(-50%, -50%)';
-
-function moveNoButton() {
-  const margin = 80;
-  const maxX = window.innerWidth - margin * 2;
-  const maxY = window.innerHeight - margin * 2;
-  const newX = Math.random() * maxX + margin;
-  const newY = Math.random() * maxY + margin;
-  btnNo.style.left = newX + 'px';
-  btnNo.style.top = newY + 'px';
-  btnNo.style.transform = 'translate(-50%, -50%)';
-}
-
-btnNo.addEventListener('mouseenter', moveNoButton);
-btnNo.addEventListener('touchstart', e => { e.preventDefault(); moveNoButton(); });
-
-// YES button
-let heartsInterval;
-function handleYes() {
-  launchHearts();
-  setTimeout(() => {
-    document.getElementById('screen2').classList.add('hidden');
-    setTimeout(() => {
-      document.getElementById('screen3').classList.remove('hidden');
-      document.getElementById('screen3').style.opacity = '0';
-      setTimeout(() => {
-        document.getElementById('screen3').style.opacity = '1';
-        document.getElementById('screen3').style.transform = 'translateY(0)';
-      }, 50);
-    }, 800);
-  }, 1800);
-}
-
-function launchHearts() {
-  for (let i = 0; i < 18; i++) {
-    setTimeout(() => {
-      const h = document.createElement('div');
-      h.className = 'heart-float';
-      h.textContent = ['❤️','💖','💕','💗','💓'][Math.floor(Math.random()*5)];
-      h.style.left = (20 + Math.random() * 60) + 'vw';
-      h.style.top = '80vh';
-      h.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
-      h.style.animationDuration = (1.5 + Math.random()) + 's';
-      document.body.appendChild(h);
-      setTimeout(() => h.remove(), 3000);
-    }, i * 100);
+    if (this.tipo === 'coracao'){
+      const s = this.size * 2.6;
+      ctx.fillStyle = this.cor;
+      ctx.shadowColor = this.cor;
+      ctx.shadowBlur = 8;
+      ctx.fill(heartPath(s));
+    } else if (this.tipo === 'estrela'){
+      ctx.fillStyle = this.cor;
+      ctx.shadowColor = this.cor;
+      ctx.shadowBlur = 6;
+      drawStar(ctx, 0, 0, 4, this.size*2.2, this.size*1);
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, this.size*0.7, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 }
 
-// Mouse hearts
-let lastHeartTime = 0;
-function spawnMouseHeart(x, y) {
-  const now = Date.now();
-  if (now - lastHeartTime < 120) return;
-  lastHeartTime = now;
-  if (Math.random() > 0.4) return;
-  const h = document.createElement('div');
-  h.className = 'heart-float';
-  h.textContent = ['❤️','💕','✨','💗'][Math.floor(Math.random()*4)];
-  h.style.left = x + 'px';
-  h.style.top = y + 'px';
-  h.style.fontSize = '0.9rem';
-  h.style.pointerEvents = 'none';
-  document.body.appendChild(h);
-  setTimeout(() => h.remove(), 2000);
+function drawStar(ctx, x, y, spikes, outerR, innerR){
+  let rot = Math.PI/2*3;
+  let step = Math.PI/spikes;
+  ctx.beginPath();
+  ctx.moveTo(x, y - outerR);
+  for(let i=0;i<spikes;i++){
+    ctx.lineTo(x + Math.cos(rot)*outerR, y + Math.sin(rot)*outerR);
+    rot += step;
+    ctx.lineTo(x + Math.cos(rot)*innerR, y + Math.sin(rot)*innerR);
+    rot += step;
+  }
+  ctx.closePath();
+  ctx.fill();
 }
 
-// Photo upload
-function loadPhoto(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = document.getElementById('uploaded-photo');
-    img.src = ev.target.result;
-    img.style.display = 'block';
-    document.querySelector('.frame-icon').style.display = 'none';
-    document.querySelector('.frame-text').style.display = 'none';
-  };
-  reader.readAsDataURL(file);
+const particulas = [];
+const N = window.innerWidth < 600 ? 140 : 240;
+for(let i=0;i<N;i++) particulas.push(new Particula());
+
+function anim(){
+  ctx.fillStyle = 'rgba(11,1,20,0.35)';
+  ctx.fillRect(0,0,W,H);
+  particulas.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(anim);
+}
+anim();
+
+// ---------- Botão "não" que foge (bem esquivo) ----------
+const nao = document.getElementById('nao');
+const sim = document.getElementById('sim');
+const pergunta = document.getElementById('pergunta');
+const final = document.getElementById('final');
+const contador = document.getElementById('contador');
+
+let fugas = 0;
+const frasesFuga = [
+  'tenta de novo', 'quase', 'não vale', 'essa não', 'hmm, não',
+  'foge foge', 'ainda não', 'pera, não', 'nem perto', 'só clica no sim 😉'
+];
+
+function posicionarInicial(){
+  const simRect = sim.getBoundingClientRect();
+  const margem = 26;
+  // começa um pouco afastado do botão "sim", não colado nele
+  let x = simRect.right + margem + 40;
+  let y = simRect.top - 4;
+  const naoW = nao.offsetWidth || 90;
+  if (x + naoW > window.innerWidth - margem){
+    x = simRect.left - naoW - margem - 40;
+  }
+  nao.style.left = Math.max(margem, x) + 'px';
+  nao.style.top = Math.max(margem, y) + 'px';
 }
 
-// Music
-const music = document.getElementById('music');
-const musicBtn = document.getElementById('music-btn');
-let playing = false;
-musicBtn.addEventListener('click', () => {
-  if (playing) {
-    music.pause();
-    musicBtn.textContent = '🎵';
-    playing = false;
-  } else {
-    music.play().catch(() => {});
-    musicBtn.textContent = '🔇';
-    playing = true;
+function moverNao(){
+  const margem = 24;
+  const naoW = nao.offsetWidth;
+  const naoH = nao.offsetHeight;
+  const maxX = window.innerWidth - naoW - margem;
+  const maxY = window.innerHeight - naoH - margem;
+  const novoX = margem + Math.random() * Math.max(maxX - margem, 0);
+  const novoY = margem + Math.random() * Math.max(maxY - margem, 0);
+  nao.style.left = novoX + 'px';
+  nao.style.top = novoY + 'px';
+  fugas++;
+  contador.textContent = `tentativas de fuga do "não": ${fugas}`;
+  nao.textContent = fugas <= frasesFuga.length ? frasesFuga[fugas-1] : 'não';
+}
+
+window.addEventListener('load', posicionarInicial);
+window.addEventListener('resize', posicionarInicial);
+
+// foge quando o mouse chega perto, não só ao passar por cima
+document.addEventListener('mousemove', (e) => {
+  const r = nao.getBoundingClientRect();
+  const centroX = r.left + r.width/2;
+  const centroY = r.top + r.height/2;
+  const dist = Math.hypot(e.clientX - centroX, e.clientY - centroY);
+  if (dist < 90){
+    moverNao();
   }
 });
 
-// Touch support for mobile - no button
-document.addEventListener('touchmove', e => {
-  const touch = e.touches[0];
-  cursor.style.left = touch.clientX + 'px';
-  cursor.style.top = touch.clientY + 'px';
-}, { passive: true });
+nao.addEventListener('click', (e) => {
+  e.preventDefault();
+  moverNao();
+});
+nao.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  moverNao();
+});
+
+// ---------- Planeta com estrelas vermelhas orbitando ----------
+function montarSistema(){
+  const sistema = document.getElementById('sistema');
+  if (!sistema || sistema.dataset.montado) return;
+  sistema.dataset.montado = '1';
+
+  const planeta = document.createElement('div');
+  planeta.className = 'planeta';
+  sistema.appendChild(planeta);
+
+  const aneis = [
+    { raio: 90,  qtd: 5, duracao: 14, tam: 5 },
+    { raio: 110, qtd: 7, duracao: 22, tam: 3.5 },
+    { raio: 70,  qtd: 4, duracao: 9,  tam: 4 }
+  ];
+
+  aneis.forEach((anel, i) => {
+    const orbita = document.createElement('div');
+    orbita.className = 'orbita';
+    orbita.style.animationDuration = anel.duracao + 's';
+    orbita.style.animationDirection = i % 2 === 0 ? 'normal' : 'reverse';
+
+    for (let k = 0; k < anel.qtd; k++){
+      const ang = (Math.PI * 2 / anel.qtd) * k;
+      const estrela = document.createElement('span');
+      const tam = anel.tam + Math.random()*2;
+      estrela.style.width = tam + 'px';
+      estrela.style.height = tam + 'px';
+      estrela.style.left = (Math.cos(ang) * anel.raio) + 'px';
+      estrela.style.top = (Math.sin(ang) * anel.raio * 0.55) + 'px';
+      orbita.appendChild(estrela);
+    }
+    sistema.appendChild(orbita);
+  });
+}
+
+sim.addEventListener('click', () => {
+  pergunta.style.display = 'none';
+  final.classList.add('ativo');
+  contador.style.display = 'none';
+  montarSistema();
+});
 </script>
 </body>
 </html>
